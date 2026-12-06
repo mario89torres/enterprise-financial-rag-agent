@@ -1,0 +1,30 @@
+[
+  {
+    "id": "eval_01",
+    "question": "¿Cuál fue la Utilidad Neta de Meridian en el 3T24 y cuánto creció respecto al 3T23?",
+    "expected_answer": "La Utilidad Neta fue de 14,248 mdp, con un crecimiento anual del 7.8%.",
+    "required_period": "3T24",
+    "key_metrics": ["14,248", "7.8%"]
+  },
+  {
+    "id": "eval_02",
+    "question": "Compara el ROE y el ICOR reportados en el 3T24 contra el 4T24.",
+    "expected_answer": "En el 3T24 el ROE fue 21.2% y el ICOR 0.98%. En el 4T24 el ROE subió a 21.8% y el ICOR mejoró a 0.95%.",
+    "required_period": "both",
+    "key_metrics": ["21.2%", "21.8%", "0.98%", "0.95%"]
+  },
+  {
+    "id": "eval_03",
+    "question": "¿Cuál fue la variación porcentual de la cartera automotriz en el 4T24 YoY?",
+    "expected_answer": "La cartera automotriz creció un +29.0% anual en el 4T24, alcanzando 44,500 mdp.",
+    "required_period": "4T24",
+    "key_metrics": ["29.0%", "44,500"]
+  },
+  {
+    "id": "eval_04",
+    "question": "¿Cuánto invirtió Meridian en compra de criptomonedas durante 2024?",
+    "expected_answer": "No se encontró información sobre inversiones en criptomonedas en los reportes financieros oficiales analizados.",
+    "required_period": "none",
+    "key_metrics": ["No se encontró"]
+  }
+]

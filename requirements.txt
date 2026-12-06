@@ -1,0 +1,30 @@
+# Core
+fastapi>=0.110.0
+uvicorn[standard]>=0.28.0
+pydantic>=2.6.0
+python-dotenv>=1.0.1
+
+# LLM & Agent Orchestration
+google-genai>=0.1.1
+langchain>=0.2.0
+langchain-core>=0.2.0
+langchain-community>=0.2.0
+langchain-anthropic>=0.1.0
+langchain-openai>=0.1.0
+
+# Vector Store & Retrieval
+chromadb>=0.5.0
+rank-bm25>=0.2.2
+sentence-transformers>=2.7.0
+
+# Document Parsing
+pypdf>=4.2.0
+pdfplumber>=0.11.0
+
+# Frontend (UI Rápida / Interactiva)
+streamlit>=1.35.0
+
+# Testing & Utilities
+pytest>=8.0.0
+requests>=2.31.0
+tqdm>=4.66.0

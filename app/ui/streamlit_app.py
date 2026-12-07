@@ -128,9 +128,10 @@ with st.sidebar:
     if has_gemini:
         st.success(f"🟢 Motor Activo: **Gemini ({settings.gemini_model_name})**")
     else:
-        st.warning("🟡 Motor: Fallback Heurístico Local")
-        
-    st.info("📊 **Corpus Base:** Reportes Financieros Oficiales (3T24, 4T24, FY24)")
+        st.info("🔵 **Modo demo (sin LLM):** respuestas extractivas con los fragmentos del reporte y los cálculos verificados. "
+                "Con `GEMINI_API_KEY` se activa la redacción con Gemini.")
+
+    st.info("📊 **Corpus:** reportes trimestrales de Meridian Financial Group, entidad ficticia (3T24, 4T24)")
     
     with st.expander("🛠️ Herramientas & Capacidades", expanded=True):
         st.markdown("- 🔍 **Recuperador RAG con Filtro por Periodo**")

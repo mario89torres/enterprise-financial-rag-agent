@@ -161,7 +161,7 @@ class GeminiAgentOrchestrator:
         if not self.client:
             res = self.mock.answer_question(question)
             if not res["abstained"]:
-                res["answer"] = "⚠️ *[GEMINI_API_KEY no configurada: respuesta extractiva local]*\n\n" + res["answer"]
+                res["answer"] = "*Modo demo sin LLM: fragmentos de los reportes que responden la pregunta y cálculos verificados.*\n\n" + res["answer"]
             return res
 
         s = self.pipeline.run(question)

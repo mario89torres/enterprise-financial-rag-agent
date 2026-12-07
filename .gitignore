@@ -11,3 +11,5 @@ data/chroma_db/
 !examples/*.pdf
 .DS_Store
 Thumbs.db
+eval_report.json
+eval_output.txt

@@ -143,7 +143,7 @@ with st.sidebar:
         st.caption("• ¿A cuánto ascendió la Cartera de Crédito Total en 3T24?")
         st.caption("• ¿Cuáles fueron el ROE y el ICOR reportados en 4T24?")
 
-    if st.button("🧹 Limpiar Conversación", use_container_width=True):
+    if st.button("🧹 Limpiar Conversación", width="stretch"):
         st.session_state.messages = []
         st.rerun()
 
@@ -176,15 +176,15 @@ col1, col2, col3 = st.columns(3)
 quick_prompt = None
 
 with col1:
-    if st.button("📊 Utilidad 4T24", use_container_width=True, help="Consulta puntual de resultados y crecimiento anual"):
+    if st.button("📊 Utilidad 4T24", width="stretch", help="Consulta puntual de resultados y crecimiento anual"):
         quick_prompt = "¿Cuál fue la Utilidad Neta de Meridian en el 4T24 y cómo cambió respecto a 4T23?"
 
 with col2:
-    if st.button("🧮 Comparativa 3T24 vs 4T24", use_container_width=True, help="Activa la herramienta de cálculo financiero"):
+    if st.button("🧮 Comparativa 3T24 vs 4T24", width="stretch", help="Activa la herramienta de cálculo financiero"):
         quick_prompt = "Compara la Utilidad Neta y el ROE entre el 3T24 y el 4T24 calculando la variación porcentual"
 
 with col3:
-    if st.button("🛡️ Prueba Guardrail (Cripto)", use_container_width=True, help="Prueba de no alucinación ante datos fuera de reporte"):
+    if st.button("🛡️ Prueba Guardrail (Cripto)", width="stretch", help="Prueba de no alucinación ante datos fuera de reporte"):
         quick_prompt = "¿Cuánto invirtió Meridian en compra de criptomonedas durante 2024?"
 
 for msg in st.session_state.messages:
@@ -203,7 +203,7 @@ for msg in st.session_state.messages:
                 {cd["metric_label"]: cd["values"]},
                 index=cd["categories"]
             )
-            st.bar_chart(chart_df, color="#4F46E5", use_container_width=True)
+            st.bar_chart(chart_df, color="#4F46E5", width="stretch")
         
         # Reporte de trazabilidad persistente de herramientas
         if msg.get("execution_trace"):
@@ -232,12 +232,12 @@ if active_prompt:
         status_box = st.status("🤖 **Orquestando Agente Meridian...**", expanded=True)
         
         with status_box:
-            st.write("🔍 **Paso 1: LocalRetrievalEngine** analizando tokens y filtrando periodos (3T24 / 4T24)...")
+            st.write("🔍 **Paso 1: HybridRetriever** (BM25 + Chroma, fusión RRF) filtrando periodos (3T24 / 4T24)...")
             is_calc = any(w in active_prompt.lower() for w in ["variacion", "variación", "crecio", "creció", "cambio", "compara", "calcula", "diferencia"])
             if is_calc:
                 st.write("🧮 **Paso 2: FinancialCalculator** activada para pre-cómputo y cálculo determinista...")
                 
-            st.write("🛡️ **Paso 3: Verificando Guardrails** de citación y no alucinación...")
+            st.write("🛡️ **Paso 3: Guardrail de evidencia** (se abstiene si los reportes no respaldan la pregunta)...")
             response_data = agent.answer_question(active_prompt)
             
             tools_used = response_data.get("tools_executed", ["tool_retrieval_engine"])
@@ -263,7 +263,7 @@ if active_prompt:
                 {chart_data["metric_label"]: chart_data["values"]},
                 index=chart_data["categories"]
             )
-            st.bar_chart(chart_df, color="#4F46E5", use_container_width=True)
+            st.bar_chart(chart_df, color="#4F46E5", width="stretch")
         
         # Desplegable con el reporte estructurado de las herramientas ejecutadas
         if execution_trace:

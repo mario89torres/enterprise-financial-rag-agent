@@ -1,11 +1,40 @@
 name: CI
 on: [push, pull_request]
+
 jobs:
-  test:
+  tests:
+    name: Unit tests (BM25 + Chroma with test embedder)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: "3.11"
+      - run: pip install rank-bm25 "chromadb>=1.0.0" python-dotenv pypdf
       - run: python -m unittest discover -s tests -p "test_*.py" -v
+        env:
+          EMBEDDING_MODEL_NAME: ""
+
+  eval-real-embeddings:
+    name: Evaluation with a real multilingual embedding model
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install rank-bm25 "chromadb>=1.0.0" sentence-transformers python-dotenv pypdf
+      - name: Run evaluation (hybrid retrieval, extractive answers)
+        env:
+          EMBEDDING_MODEL_NAME: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+        run: |
+          python scripts/evaluate.py --json eval_report.json --min-accuracy 0.9 | tee eval_output.txt
+          echo '### Evaluation results' >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          cat eval_output.txt >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eval-report
+          path: eval_report.json

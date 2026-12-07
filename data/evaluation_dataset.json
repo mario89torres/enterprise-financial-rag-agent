@@ -4,27 +4,210 @@
     "question": "¿Cuál fue la Utilidad Neta de Meridian en el 3T24 y cuánto creció respecto al 3T23?",
     "expected_answer": "La Utilidad Neta fue de 14,248 mdp, con un crecimiento anual del 7.8%.",
     "required_period": "3T24",
-    "key_metrics": ["14,248", "7.8%"]
+    "key_metrics": [
+      "14,248",
+      "7.8%"
+    ],
+    "category": "extraction"
   },
   {
     "id": "eval_02",
     "question": "Compara el ROE y el ICOR reportados en el 3T24 contra el 4T24.",
     "expected_answer": "En el 3T24 el ROE fue 21.2% y el ICOR 0.98%. En el 4T24 el ROE subió a 21.8% y el ICOR mejoró a 0.95%.",
     "required_period": "both",
-    "key_metrics": ["21.2%", "21.8%", "0.98%", "0.95%"]
+    "key_metrics": [
+      "21.2%",
+      "21.8%",
+      "0.98%",
+      "0.95%"
+    ],
+    "category": "comparison"
   },
   {
     "id": "eval_03",
     "question": "¿Cuál fue la variación porcentual de la cartera automotriz en el 4T24 YoY?",
     "expected_answer": "La cartera automotriz creció un +29.0% anual en el 4T24, alcanzando 44,500 mdp.",
     "required_period": "4T24",
-    "key_metrics": ["29.0%", "44,500"]
+    "key_metrics": [
+      "29.0%",
+      "44,500"
+    ],
+    "category": "extraction"
   },
   {
     "id": "eval_04",
     "question": "¿Cuánto invirtió Meridian en compra de criptomonedas durante 2024?",
     "expected_answer": "No se encontró información sobre inversiones en criptomonedas en los reportes financieros oficiales analizados.",
     "required_period": "none",
-    "key_metrics": ["No se encontró"]
+    "key_metrics": [
+      "No se encontró"
+    ],
+    "category": "out_of_scope"
+  },
+  {
+    "id": "eval_05",
+    "question": "¿Cuál fue el ROE en el 4T24?",
+    "expected_answer": "El ROE del 4T24 fue 21.8%.",
+    "required_period": "4T24",
+    "key_metrics": [
+      "21.8%"
+    ],
+    "category": "extraction"
+  },
+  {
+    "id": "eval_06",
+    "question": "¿Cuál fue el Índice de Capitalización (ICAP) en el 3T24?",
+    "expected_answer": "El ICAP fue 20.8%.",
+    "required_period": "3T24",
+    "key_metrics": [
+      "20.8%"
+    ],
+    "category": "extraction"
+  },
+  {
+    "id": "eval_07",
+    "question": "¿A cuánto ascendió la Utilidad Neta acumulada de todo 2024?",
+    "expected_answer": "La Utilidad Neta acumulada de 2024 fue 56,120 mdp.",
+    "required_period": "4T24",
+    "key_metrics": [
+      "56,120"
+    ],
+    "category": "extraction"
+  },
+  {
+    "id": "eval_08",
+    "question": "¿Cuál fue el Margen Financiero en el 4T24?",
+    "expected_answer": "El Margen Financiero fue 37,450 mdp.",
+    "required_period": "4T24",
+    "key_metrics": [
+      "37,450"
+    ],
+    "category": "extraction"
+  },
+  {
+    "id": "eval_09",
+    "question": "¿Cuál fue el saldo y el crecimiento de la cartera de tarjeta de crédito en el 3T24?",
+    "expected_answer": "98,400 mdp, +19.1% anual.",
+    "required_period": "3T24",
+    "key_metrics": [
+      "98,400",
+      "19.1%"
+    ],
+    "category": "extraction"
+  },
+  {
+    "id": "eval_10",
+    "question": "¿Cuál fue el índice de eficiencia en el 3T24 y en el 4T24?",
+    "expected_answer": "34.8% en 3T24 y 34.2% en 4T24.",
+    "required_period": "both",
+    "key_metrics": [
+      "34.8%",
+      "34.2%"
+    ],
+    "category": "comparison"
+  },
+  {
+    "id": "eval_11",
+    "question": "¿Cuál fue la cartera de crédito vigente total al cierre del 4T24?",
+    "expected_answer": "1,118,500 mdp, +12.0% anual.",
+    "required_period": "4T24",
+    "key_metrics": [
+      "1,118,500",
+      "12.0%"
+    ],
+    "category": "extraction"
+  },
+  {
+    "id": "eval_12",
+    "question": "¿Cuánto registró Meridian en impuestos a la utilidad en el 4T24?",
+    "expected_answer": "6,590 mdp.",
+    "required_period": "4T24",
+    "key_metrics": [
+      "6,590"
+    ],
+    "category": "extraction"
+  },
+  {
+    "id": "eval_13",
+    "question": "¿Cuál fue el CET1 en el 4Q24?",
+    "expected_answer": "El CET1 fue 15.7%.",
+    "required_period": "4T24",
+    "key_metrics": [
+      "15.7%"
+    ],
+    "category": "extraction"
+  },
+  {
+    "id": "eval_14",
+    "question": "Compara la Utilidad Neta del 3T24 contra el 4T24.",
+    "expected_answer": "14,248 mdp en 3T24 y 14,890 mdp en 4T24 (+4.51%).",
+    "required_period": "both",
+    "key_metrics": [
+      "14,248",
+      "14,890",
+      "+4.51%"
+    ],
+    "category": "calculation"
+  },
+  {
+    "id": "eval_15",
+    "question": "¿Cuál fue el saldo del crédito hipotecario en el 4T24?",
+    "expected_answer": "254,800 mdp.",
+    "required_period": "4T24",
+    "key_metrics": [
+      "254,800"
+    ],
+    "category": "extraction"
+  },
+  {
+    "id": "eval_16",
+    "question": "Compara el ICOR del 3T24 contra el 4T24.",
+    "expected_answer": "0.98% en 3T24 y 0.95% en 4T24.",
+    "required_period": "both",
+    "key_metrics": [
+      "0.98%",
+      "0.95%"
+    ],
+    "category": "comparison"
+  },
+  {
+    "id": "eval_17",
+    "question": "¿Cuál es el precio actual de la acción de Meridian?",
+    "expected_answer": "No se encontró información.",
+    "required_period": "none",
+    "key_metrics": [
+      "No se encontró"
+    ],
+    "category": "out_of_scope"
+  },
+  {
+    "id": "eval_18",
+    "question": "¿Quién es el director general de Meridian?",
+    "expected_answer": "No se encontró información.",
+    "required_period": "none",
+    "key_metrics": [
+      "No se encontró"
+    ],
+    "category": "out_of_scope"
+  },
+  {
+    "id": "eval_19",
+    "question": "¿Cuántas sucursales abrió Meridian en 2024?",
+    "expected_answer": "No se encontró información.",
+    "required_period": "none",
+    "key_metrics": [
+      "No se encontró"
+    ],
+    "category": "out_of_scope"
+  },
+  {
+    "id": "eval_20",
+    "question": "¿Cuál fue el ROE en el 2T24?",
+    "expected_answer": "No hay reporte del 2T24 en el corpus.",
+    "required_period": "none",
+    "key_metrics": [
+      "No se encontró"
+    ],
+    "category": "out_of_scope"
   }
 ]
